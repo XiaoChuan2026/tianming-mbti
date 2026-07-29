@@ -78,6 +78,7 @@
   .sec2{font-size:14px; color:var(--muted); margin-top:6px;}
   .sec2 b{color:var(--text);}
   .foot{text-align:center; color:var(--muted); font-size:12px; margin-top:18px;}
+  .cr{text-align:center; color:var(--muted); font-size:13px; letter-spacing:1px; padding:16px 0 4px;}
   .share{margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
   /* 强化模块 */
   .sec.presult{background:linear-gradient(135deg,rgba(155,109,255,.30),rgba(201,139,255,.12)); border:1.5px solid var(--gold); border-radius:16px; padding:15px 14px;}
@@ -96,7 +97,7 @@
   <section id="intro" class="card center">
     <div class="seal">🔮</div>
     <h1>你的 MBTI 人格宇宙</h1>
-    <p class="sub">28 题，看清你到底是哪种人</p>
+    <p class="sub">看清你到底是哪种人</p>
     <div>
       <span class="pill">能量 E / I</span><span class="pill">信息 S / N</span>
       <span class="pill">决策 T / F</span><span class="pill">生活 J / P</span>
@@ -124,6 +125,8 @@
   <section id="result" class="card hide"></section>
 
 </div>
+
+<footer class="cr">原创出品 © 小船</footer>
 
 <script>
 /* v2026-07-29-mbti v1 你的MBTI人格宇宙 · 4轴×28题×16型·深紫星空·左右圆圈导航·答完显示查看结果 */
@@ -510,9 +513,6 @@ function renderResult(res){
     n.style.left=(Math.random()*80)+'%'; n.style.top=(Math.random()*80)+'%';
     d.appendChild(n);
   }
-  const boat=document.createElement('div'); boat.textContent='⛵';
-  boat.style.cssText='position:absolute;right:8%;bottom:6%;font-size:34px;opacity:.5;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));';
-  d.appendChild(boat);
 })();
 $('startBtn').onclick=start;
 $('navLeft').onclick=prevQ;
