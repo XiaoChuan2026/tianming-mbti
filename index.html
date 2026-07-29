@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的 MBTI 人格宇宙 · 28题看清你是谁</title>
+<style>
+  :root{
+    --bg1:#1a0b2e; --bg2:#2d1b4e; --bg3:#3b2063;
+    --text:#f3ecff; --muted:#b9a7e0;
+    --gold:#e0b3ff; --gold-soft:#c98bff; --gold-deep:#9b6dff;
+    --card:rgba(60,40,100,0.42);
+    --line:rgba(200,150,255,0.38);
+    --good:#7fe0c0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{min-height:100%;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:radial-gradient(120% 90% at 50% 0%, var(--bg3) 0%, var(--bg2) 45%, var(--bg1) 100%);
+    background-attachment:fixed;
+    line-height:1.7; padding:18px 14px 40px;
+  }
+  .deco{position:fixed; inset:0; overflow:hidden; z-index:-1; pointer-events:none;}
+  .star{position:absolute; color:#fff; opacity:.7; animation:tw 3.8s ease-in-out infinite;}
+  .neb{position:absolute; border-radius:50%; filter:blur(34px); opacity:.5;}
+  @keyframes tw{0%,100%{opacity:.25; transform:scale(.85);}50%{opacity:.9; transform:scale(1.15);}}
+  .wrap{max-width:540px; margin:0 auto;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:22px 18px; box-shadow:0 10px 34px rgba(20,5,45,.5); backdrop-filter:blur(6px);}
+  .center{text-align:center;}
+  .seal{display:inline-block; font-size:42px; margin-bottom:6px; filter:drop-shadow(0 2px 6px rgba(155,109,255,.5));}
+  h1{font-size:27px; margin:6px 0 4px; letter-spacing:1px;}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 14px;}
+  .pill{display:inline-block; background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#fff;
+    font-size:12px; padding:3px 11px; border-radius:999px; margin:3px 3px 0;}
+  .opt{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:rgba(80,55,130,.35);
+    color:var(--text); border-radius:14px; padding:13px 15px; margin:10px 0; font-size:15.5px; cursor:pointer;
+    transition:.18s; font-family:inherit;}
+  .opt:active{transform:scale(.99);}
+  .opt.sel{border-color:var(--gold); background:linear-gradient(135deg,rgba(155,109,255,.45),rgba(201,139,255,.25)); box-shadow:0 4px 14px rgba(155,109,255,.35); font-weight:600;}
+  .qnum{color:var(--gold); font-size:13px; font-weight:700; letter-spacing:1px;}
+  .qt{font-size:18px; font-weight:700; margin:4px 0 14px;}
+  .prog{height:8px; background:rgba(200,150,255,.18); border-radius:999px; overflow:hidden; margin:4px 0 16px;}
+  .prog>i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep)); width:0; transition:.3s;}
+  .nav-row{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:18px;}
+  .nav-circle{width:54px; height:54px; border-radius:50%; border:2px solid var(--gold);
+    background:rgba(80,55,130,.5); color:var(--gold); font-size:30px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:.18s; font-family:inherit;}
+  .nav-circle:active{transform:scale(.94);}
+  .nav-circle:disabled{opacity:.32; cursor:default; border-color:var(--line); color:var(--muted);}
+  .nav-hint{font-size:13px; color:var(--muted); min-width:130px; text-align:center;}
+  .btn{display:inline-block; border:none; cursor:pointer; font-family:inherit;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#fff; font-weight:700;
+    padding:14px 30px; border-radius:999px; font-size:17px; box-shadow:0 8px 22px rgba(155,109,255,.4); transition:.18s;}
+  .btn:active{transform:scale(.97);}
+  .btn.view-result{display:block; width:100%; max-width:340px; margin:20px auto 0; font-size:18px; animation:vp 1.6s ease-in-out infinite;}
+  @keyframes vp{0%,100%{box-shadow:0 8px 22px rgba(155,109,255,.4);}50%{box-shadow:0 8px 34px rgba(201,139,255,.75);}}
+  .hide{display:none;}
+  /* result */
+  .tag{display:inline-block; background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#fff;
+    font-size:13px; padding:4px 13px; border-radius:999px; margin-top:8px;}
+  .sign{font-size:16px; color:var(--gold); font-style:italic; margin:10px 0 4px; font-weight:600;}
+  .sim{font-size:13px; color:var(--muted);}
+  .bars{margin:16px 0 6px;}
+  .bar{margin:9px 0;}
+  .bar .lab{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:3px;}
+  .bar .lab .who{color:var(--gold); font-weight:700;}
+  .bar .track{height:11px; background:rgba(200,150,255,.16); border-radius:999px; overflow:hidden;}
+  .bar .fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep)); transition:.6s;}
+  .sec{padding:13px 0; border-top:1px dashed var(--line);}
+  .sec h3{font-size:15.5px; margin:0 0 5px; color:var(--gold); display:flex; align-items:center; gap:6px;}
+  .sec p{margin:0; font-size:14.5px; color:#ece3ff;}
+  .kw{margin:10px 0 2px;}
+  .kw span{display:inline-block; background:rgba(155,109,255,.22); color:var(--gold);
+    font-size:12px; padding:3px 10px; border-radius:999px; margin:3px 4px 0 0;}
+  .sec2{font-size:14px; color:var(--muted); margin-top:6px;}
+  .sec2 b{color:var(--text);}
+  .foot{text-align:center; color:var(--muted); font-size:12px; margin-top:18px;}
+  .share{margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  /* 强化模块 */
+  .sec.presult{background:linear-gradient(135deg,rgba(155,109,255,.30),rgba(201,139,255,.12)); border:1.5px solid var(--gold); border-radius:16px; padding:15px 14px;}
+  .sec.presult h3{color:#f0d9ff;}
+  .sec.wresult{background:linear-gradient(135deg,rgba(127,224,192,.22),rgba(80,200,160,.10)); border:1.5px solid rgba(127,224,192,.55); border-radius:16px; padding:15px 14px;}
+  .sec.wresult h3{color:#9ff0d6;}
+  .sec.presult p,.sec.wresult p{color:#f1e9ff; line-height:1.85;}
+  .axis-note{font-size:12.5px; color:var(--muted); margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="deco" id="deco"></div>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <section id="intro" class="card center">
+    <div class="seal">🔮</div>
+    <h1>你的 MBTI 人格宇宙</h1>
+    <p class="sub">28 题，看清你到底是哪种人</p>
+    <div>
+      <span class="pill">能量 E / I</span><span class="pill">信息 S / N</span>
+      <span class="pill">决策 T / F</span><span class="pill">生活 J / P</span>
+    </div>
+    <p class="sub" style="margin-top:14px;">不止告诉你 16 型之一，<br>还算出你每个维度偏得多强、<br>你的天赋、雷区、适合的职业与相处方式。</p>
+    <button class="btn" id="startBtn">开始测算 →</button>
+    <p class="foot">测试约 3 分钟 · 结果可截图保存</p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="card hide">
+    <div class="qnum" id="qnum">第 1 / 28 题</div>
+    <div class="qt" id="qt"></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div id="opts"></div>
+    <div class="nav-row">
+      <button class="nav-circle" id="navLeft" aria-label="上一题">‹</button>
+      <div class="nav-hint" id="navHint">选一项继续</div>
+      <button class="nav-circle" id="navRight" aria-label="下一题">›</button>
+    </div>
+    <button class="btn view-result" id="resultBtn" style="display:none;">查看结果 →</button>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="card hide"></section>
+
+</div>
+
+<script>
+/* v2026-07-29-mbti v1 你的MBTI人格宇宙 · 4轴×28题×16型·深紫星空·左右圆圈导航·答完显示查看结果 */
+const AXES = [
+  {key:'E', a:'E', b:'I', an:'外向', bn:'内向'},
+  {key:'S', a:'S', b:'N', an:'实感', bn:'直觉'},
+  {key:'T', a:'T', b:'F', an:'思考', bn:'情感'},
+  {key:'J', a:'J', b:'P', an:'判断', bn:'感知'},
+];
+// 每题两选项：选 a 记 +1（偏 a 端），选 b 记 0（偏 b 端）。最终按各轴得分定字母。
+const QUESTIONS = [
+  // E/I 7题
+  {axis:'E', q:'周末两天假，你更想怎么过？', opts:[
+    {t:'约人出去玩、凑热闹才充电', v:1},
+    {t:'自己待着、独处才回血', v:0},
+  ]},
+  {axis:'E', q:'一群人聚会，你通常是？', opts:[
+    {t:'主动找人聊、带气氛', v:1},
+    {t:'安静听、跟熟人才多说', v:0},
+  ]},
+  {axis:'E', q:'遇到开心的事，你第一反应？', opts:[
+    {t:'马上分享给一堆人', v:1},
+    {t:'先自己消化，再告诉少数人', v:0},
+  ]},
+  {axis:'E', q:'你需要边想边说，还是先想清楚再说？', opts:[
+    {t:'说出来才想明白', v:1},
+    {t:'想明白了才开口', v:0},
+  ]},
+  {axis:'E', q:'你觉得"热闹"是？', opts:[
+    {t:'能量来源，越多越好', v:1},
+    {t:'消耗，待久了想逃', v:0},
+  ]},
+  {axis:'E', q:'被人突然拉去社交，你？', opts:[
+    {t:'大多挺乐意', v:1},
+    {t:'多半有点抗拒', v:0},
+  ]},
+  {axis:'E', q:'你更怕哪种？', opts:[
+    {t:'没人理我、被冷落', v:1},
+    {t:'被太多人围着、没空间', v:0},
+  ]},
+  // S/N 7题
+  {axis:'S', q:'听一个新点子，你更先想？', opts:[
+    {t:'具体怎么做、现在能用吗', v:1},
+    {t:'它背后的可能性、未来会怎样', v:0},
+  ]},
+  {axis:'S', q:'你更信任？', opts:[
+    {t:'亲眼看到、亲身体验的事实', v:1},
+    {t:'直觉、灵感和"大概的感觉"', v:0},
+  ]},
+  {axis:'S', q:'描述一件事，你更爱？', opts:[
+    {t:'讲清楚细节和经过', v:1},
+    {t:'讲核心意思和画面感', v:0},
+  ]},
+  {axis:'S', q:'你更喜欢的书/剧？', opts:[
+    {t:'写实、贴近生活、有细节', v:1},
+    {t:'脑洞、象征、开放式结局', v:0},
+  ]},
+  {axis:'S', q:'做计划，你更？', opts:[
+    {t:'按经验和步骤来，稳妥', v:1},
+    {t:'留白、随机应变、看灵感', v:0},
+  ]},
+  {axis:'S', q:'你更容易注意到？', opts:[
+    {t:'眼前具体的东西和变化', v:1},
+    {t:'背后的联系和隐含意义', v:0},
+  ]},
+  {axis:'S', q:'别人说你？', opts:[
+    {t:'务实、靠谱、接地气', v:1},
+    {t:'有想法、天马行空', v:0},
+  ]},
+  // T/F 7题
+  {axis:'T', q:'做决定时，你更看重？', opts:[
+    {t:'逻辑对错、有没有道理', v:1},
+    {t:'大家感受好不好、会不会伤人', v:0},
+  ]},
+  {axis:'T', q:'朋友找你诉苦，你先？', opts:[
+    {t:'帮ta分析问题、给方案', v:1},
+    {t:'先共情、陪着ta消化情绪', v:0},
+  ]},
+  {axis:'T', q:'被人反驳，你？', opts:[
+    {t:'就事论事，反驳回去', v:1},
+    {t:'先在意对方是不是针对我', v:0},
+  ]},
+  {axis:'T', q:'你更受不了？', opts:[
+    {t:'没逻辑、感情用事', v:1},
+    {t:'冷冰冰、不近人情', v:0},
+  ]},
+  {axis:'T', q:'评价一个人，你先看？', opts:[
+    {t:'ta能力强不强、靠不靠谱', v:1},
+    {t:'ta好不好相处、善不善良', v:0},
+  ]},
+  {axis:'T', q:'争论时你追求？', opts:[
+    {t:'把道理讲清楚、分出对错', v:1},
+    {t:'别伤和气、大家舒服就好', v:0},
+  ]},
+  {axis:'T', q:'你觉得自己更？', opts:[
+    {t:'理性、讲原则', v:1},
+    {t:'重情、讲温度', v:0},
+  ]},
+  // J/P 7题
+  {axis:'J', q:'出门旅行，你更爱？', opts:[
+    {t:'提前排好行程、有谱', v:1},
+    {t:'走到哪玩到哪、随性', v:0},
+  ]},
+  {axis:'J', q:'面对 deadline，你？', opts:[
+    {t:'早早做完才安心', v:1},
+    {t:'靠最后一波冲刺', v:0},
+  ]},
+  {axis:'J', q:'你的桌面/手机？', opts:[
+    {t:'整齐、分类清楚', v:1},
+    {t:'有点乱但自己找得到', v:0},
+  ]},
+  {axis:'J', q:'你更讨厌？', opts:[
+    {t:'计划被打乱、没着落', v:1},
+    {t:'被安排死、失去自由', v:0},
+  ]},
+  {axis:'J', q:'做一件大事，你更？', opts:[
+    {t:'列清单、一步步推进', v:1},
+    {t:'跟着状态走、灵感来了猛干', v:0},
+  ]},
+  {axis:'J', q:'你更喜欢？', opts:[
+    {t:'确定、有结论', v:1},
+    {t:'开放、有更多可能', v:0},
+  ]},
+  {axis:'J', q:'别人觉得你？', opts:[
+    {t:'有计划、靠得住', v:1},
+    {t:'随和、 spontaneous', v:0},
+  ]},
+];
+const TYPES = {
+  INTJ:{name:'INTJ', cn:'建筑师', sign:'万事在我脑中早有蓝图。',
+    talent:'战略推演与独立判断极强，能把复杂局面拆成可执行的路径，别人还在看热闹，你已想好三步之后。',
+    lei:'① 容易觉得别人"太慢太蠢"而孤军奋战；② 不屑解释，被人误读成冷漠；③ 计划被打乱会极度内耗。',
+    job:'战略/研究/架构/独立咨询类——需要长期布局、少被打扰、靠脑子吃饭的方向（产品架构、投资研究、技术分析、独立创作）。',
+    soc:'你重质量不重数量，三五知己足矣；别勉强自己社交，真诚比热闹重要。',
+    love:'你爱得克制而深沉，认准了会用行动而非甜言。需要"能懂你沉默"的人，最怕情绪化的拉扯。',
+    week:'本周挑一件一直想做但嫌麻烦的小事，先列三步计划再动手——把"想清楚"变成"做出来"。'},
+  INTP:{name:'INTP', cn:'逻辑学家', sign:'世界就是一道等我去解的题。',
+    talent:'抽象思辨与找漏洞的天赋一流，能在混乱信息里抓出本质规律，是天生的"为什么"挖掘机。',
+    lei:'① 想太多做太少，停在理论层；② 对琐事极度拖延；③ 争论时太较真，伤感情不自知。',
+    job:'研究/算法/写作/独立开发类——能自由探索、不被流程束缚的方向（程序员、研究员、科普作者、模型/系统设计）。',
+    soc:'你喜欢能接住你奇思妙想的人，话不投机立马沉默；别为了合群硬聊。',
+    love:'你靠智识吸引人，慢热但专一。需要"尊重你空间、不逼你表态"的伴侣，最怕情绪索取。',
+    week:'本周把一个你反复琢磨的点子，写成一段话或做个最小样例——让想法落地一次，哪怕很小。'},
+  ENTJ:{name:'ENTJ', cn:'指挥官', sign:'要么带队，要么让路。',
+    talent:'目标感与组织力顶尖，能把人和资源迅速拧成一股绳，天生适合扛事、带盘、打硬仗。',
+    lei:'① 太强势，容易压得人喘不过气；② 没耐心听"软意见"；③ 把人当棋子，忽视情感需求。',
+    job:'管理/创业/战略运营类——能掌舵、对结果负责的方向（团队负责人、项目操盘、商业拓展、创始人）。',
+    soc:'你欣赏有能力、敢拼的人，聚会里常是不自觉的"主心骨"；少点命令式，多点倾听。',
+    love:'你爱得直接、要结果，会把关系也当"项目"经营。需要独立有主张的伴侣，最怕黏人没主见。',
+    week:'本周选一个一直推不动的事，定死截止日并分派到人——别全扛自己身上，也别一直拖。'},
+  ENTP:{name:'ENTP', cn:'辩论家', sign:'没有我接不住的梗，也没有我拆不掉的局。',
+    talent:'脑洞与即兴反驳极快，能在任何局面里找到新角度，是天生的点子王和破局者。',
+    lei:'① 三分钟热度，开了头难收尾；② 为辩而辩，得罪人；③ 嫌流程烦，落实差。',
+    job:'创业/策划/销售/内容类——需要灵活、多变、靠脑子变现的方向（商业策划、短视频、BD、创新项目）。',
+    soc:'你是气氛与灵感的来源，但别总抢话；能让别人也发光，你会更招人。',
+    love:'你要智识上的对手也是玩伴，腻烦"太乖"。需要能接你梗、不玻璃心的人，最怕沉闷控制。',
+    week:'本周把你最得意的一个点子，逼自己做出"第一步动作"（发一条、做一页、谈一个人），别只停在嘴上。'},
+  INFJ:{name:'INFJ', cn:'提倡者', sign:'我想让这个世界温柔一点。',
+    talent:'洞察人心与理想主义的结合体，能看穿别人没说出口的情绪，并默默为之做点什么。',
+    lei:'① 过度共情，把别人的事背成自己的；② 期望太高，易失望；③ 憋着不说，突然爆发。',
+    job:'咨询/教育/创作/公益类——能助人、有意义、不纯功利的方向（心理相关、内容创作、社会工作、品牌主张）。',
+    soc:'你朋友不多但极深，讨厌 superficial；先信后交，别急着敞开。',
+    love:'你渴望灵魂共振，专一且舍得付出。需要"能接住你情绪、不消耗你"的人，最怕敷衍与背叛。',
+    week:'本周做一件"只为自己"的小事，关掉共情开关半天——你也需要被照顾，不止照顾别人。'},
+  INFP:{name:'INFP', cn:'调停者', sign:'心里有一片别人进不去的海。',
+    talent:'共情与审美细腻，能把自己的感受化成文字、画面和温度，是天生的故事与疗愈载体。',
+    lei:'① 太理想化，现实里反复撞墙；② 回避冲突，积压成内伤；③ 选择困难，拖到错过。',
+    job:'写作/设计/艺术/陪伴类——能表达、有温度、不被 KPI 催着的方向（文案、插画、音乐、心理咨询）。',
+    soc:'你慢热、重真心，假热情一眼看穿；找到同频的人会非常珍惜。',
+    love:'你爱得纯粹、要灵魂契合，宁缺毋滥。需要温柔不控制你的人，最怕被功利地评判。',
+    week:'本周把一件你一直"想做又怕"的事，先迈出最小一步——比如写一句、画一笔，别等完美。'},
+  ENFJ:{name:'ENFJ', cn:'主人公', sign:'让人发光，是我天生的本事。',
+    talent:'鼓舞人与凝聚人的天赋极强，能读懂房间里的情绪并自然地把大家拢到一起。',
+    lei:'① 太在乎别人，把自己耗尽；② 好为人师，让人有压力；③ 怕冲突，委屈自己。',
+    job:'教育/运营/公关/管理类——能带人、能给方向、被需要的方向（培训、社群运营、HR、团队带领）。',
+    soc:'你是人群里的暖灯，但记得留点能量给自己；别所有人的情绪你都接。',
+    love:'你付出型、要双向奔赴，会用心经营关系。需要同样愿意回馈的人，最怕单方面消耗。',
+    week:'本周主动拒绝一件你其实不想做的事——说一次"不"，是爱自己的开始。'},
+  ENFP:{name:'ENFP', cn:'竞选者', sign:'生活那么有趣，怎么能不试试。',
+    talent:'热情与联结力爆棚，能在任何场合点亮别人，并把看似无关的东西连成惊喜。',
+    lei:'① 兴趣太多，难深耕；② 一时上头，后劲不足；③ 逃避无聊但必要的事。',
+    job:'内容/销售/活动/创意类——自由、热闹、能发挥感染力的方向（自媒体、活动策划、品牌、顾问）。',
+    soc:'你是社交催化剂，朋友遍天下；但留几个能让你"安静做自己"的人。',
+    love:'你浪漫、要火花，爱得热烈也容易上头。需要能陪你疯也能接你情绪的人，最怕被束缚。',
+    week:'本周从你一堆想做的事里，只挑一件坚持做完——把火花变成火苗，而不是转头又灭。'},
+  ISTJ:{name:'ISTJ', cn:'物流师', sign:'说到，就能做到。',
+    talent:'可靠与细节控的代名词，把承诺和流程做到位，是团队里最让人放心的那块地基。',
+    lei:'① 太固执，难接受新法子；② 闷头干，不会邀功；③ 对自己和别人都苛刻。',
+    job:'财务/行政/法务/执行类——重规则、重结果、稳的方向（会计、运营、合规、项目执行）。',
+    soc:'你话不多但靠谱，朋友信得过；别总憋着，适当表达想法别人会更懂你。',
+    love:'你爱得踏实、用行动证明，讨厌虚无缥缈。需要稳重讲信用的人，最怕反复无常。',
+    week:'本周把你拖了很久的一件琐事，今天定点清掉——你最舒服的状态，是"都安排妥当"。'},
+  ISFJ:{name:'ISFJ', cn:'守卫者', sign:'我在，你就安心。',
+    talent:'体贴与责任感拉满，能默默把身边人照顾得妥妥帖帖，是关系里最稳的港湾。',
+    lei:'① 太牺牲自己，积怨；② 不敢拒绝，委屈吞下；③ 憋坏了才爆发，吓到人。',
+    job:'医护/教育/行政/服务类——能照顾人、有秩序、被信赖的方向（护理、教务、客服、后勤管理）。',
+    soc:'你温和好相处，但别让"好人"变成"好欺负"；学会表达边界。',
+    love:'你付出型、记小事、重陪伴。需要懂得珍惜你的人，最怕把你的好当理所当然。',
+    week:'本周为自己做一件"平时都让给别人"的事——你值得被优先一次。'},
+  ESTJ:{name:'ESTJ', cn:'总经理', sign:'定了就干，干就干成。',
+    talent:'执行力与统筹力在线，能把混乱现场迅速拉回秩序，是天然的"定海神针"。',
+    lei:'① 太独断，听不进异议；② 重流程轻人情，显得冷；③ 控制欲强，让人喘不过气。',
+    job:'管理/运营/军警/实务类——要结果、讲规矩、能掌局的方向（门店管理、运营、行政主管、执行岗）。',
+    soc:'你直来直去、靠谱，朋友信你办事；多为别人的感受留点余地。',
+    love:'你爱得实在、负责任、给安全感。需要踏实不折腾的伴侣，最怕情绪化反复。',
+    week:'本周试着把一件你习惯"自己扛"的事，交给别人做——信任别人，也是放过自己。'},
+  ESFJ:{name:'ESFJ', cn:'执政官', sign:'把大家安顿好，我就踏实了。',
+    talent:'社交与照顾人的能力突出，能敏锐察觉谁需要被关照，并让场面始终暖融融。',
+    lei:'① 太在意评价，活给别人看；② 怕被排斥，难说不；③ 忽略自己的真实需求。',
+    job:'销售/教育/护理/服务类——靠人气、靠细心、被需要的方向（客户成功、幼教、医护、门店）。',
+    soc:'你是关系的粘合剂，但别用"被需要"来证明自己价值；你本身就够好。',
+    love:'你体贴、重家庭、要回应。需要同样把关系当回事的人，最怕冷漠忽视。',
+    week:'本周做一件"没人要求、只因为你喜欢"的事——把注意力从"别人怎么看"移回自己。'},
+  ISTP:{name:'ISTP', cn:'鉴赏家', sign:'动手，比解释更快。',
+    talent:'冷静与动手能力强，遇到故障先拆了看，是解决问题的实干派，越危机越清醒。',
+    lei:'① 太闷，情绪不表达；② 嫌麻烦，关系易淡；③ 冲动上手，不计后果。',
+    job:'技术/维修/户外/操作类——能实操、少废话、靠手艺的方向（开发、机械、摄影、急救/户外）。',
+    soc:'你话少但靠谱，需要空间；别让沉默被误读成不在乎。',
+    love:'你爱得低调、用行动而非言语。需要给自由、不黏人的伴侣，最怕被管束追问。',
+    week:'本周把一件你一直"知道该弄却没弄"的东西，动手修/做出来——行动是你最好的语言。'},
+  ISFP:{name:'ISFP', cn:'探险家', sign:'美和自在，比什么都重要。',
+    talent:'审美与感受力细腻，能把平凡日子过出味道，是安静的艺术家和生活家。',
+    lei:'① 太回避冲突，憋出内伤；② 随性过头，难规划；③ 怕被评价，不敢展示。',
+    job:'设计/手作/摄影/疗愈类——自由、审美、能表达的方向（插画、花艺、烘焙、摄影、纹身师）。',
+    soc:'你温和不争，但别总退让；你的感受值得被听见。',
+    love:'你温柔、要真诚不要套路。需要尊重你节奏的人，最怕被逼迫表态。',
+    week:'本周做一件"纯粹因为喜欢"的小事（画一笔、走一条新路、做一道菜）——把美留给自己。'},
+  ESTP:{name:'ESTP', cn:'企业家', sign:'先干再说，路是踩出来的。',
+    talent:'反应快、敢冲、能扛场，是现实里的行动派，越真实越带劲的局越能发挥。',
+    lei:'① 太冲动，欠考虑；② 嫌规划烦，后劲不足；③ 追求刺激，忽视风险。',
+    job:'销售/创业/谈判/实操类——快节奏、高互动、见真章的方向（销售、创业、活动、谈判、贸易）。',
+    soc:'你是气氛担当、行动派，朋友爱跟你混；偶尔慢一点，听别人说。',
+    love:'你直接、要火花、怕沉闷。需要能跟你一起闯的人，最怕被束缚和啰嗦。',
+    week:'本周在冲之前，先花五分钟想"最坏会怎样、我扛不扛得住"——快，但不瞎快。'},
+  ESFP:{name:'ESFP', cn:'表演者', sign:'此刻尽兴，才不辜负。',
+    talent:'感染力强、能瞬间点燃气氛，是把快乐带给周围人的天生表演者。',
+    lei:'① 太活在当下，难存钱规划；② 怕无聊，易冲动消费；③ 回避沉重，问题拖大。',
+    job:'演艺/销售/活动/服务类——热闹、表达、与人连接的方向（主播、销售、活动、美业、导游）。',
+    soc:'你是开心果，但别总当气氛组；你也有想被认真听的时候。',
+    love:'你热情、要陪伴、爱表达。需要同样愿意投入的人，最怕冷暴力与忽视。',
+    week:'本周做一件"为以后"的小事（存一笔、学一点、约一次正经谈）——尽兴之外，也给自己留后路。'},
+};
+const PERAXIS = 7; // 每轴题数
+let cur=0, ans=[], pending=false, advTimer=null;
+const $=id=>document.getElementById(id);
+
+function start(){
+  $('intro').classList.add('hide');
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  cur=0; ans=[]; pending=false;
+  renderQ();
+}
+function renderQ(){
+  const qq=QUESTIONS[cur];
+  $('qnum').textContent='第 '+(cur+1)+' / '+QUESTIONS.length+' 题';
+  $('qt').textContent=qq.q;
+  $('progbar').style.width=Math.round((cur)/QUESTIONS.length*100)+'%';
+  const box=$('opts'); box.innerHTML='';
+  qq.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(ans[cur]&&ans[cur].i===i?' sel':'');
+    b.textContent=o.t;
+    b.onclick=()=>choose(i);
+    box.appendChild(b);
+  });
+  const left=$('navLeft'), right=$('navRight'), rbtn=$('resultBtn');
+  left.disabled=(cur===0);
+  const last=(cur===QUESTIONS.length-1);
+  if(last){
+    right.style.display='none';
+    if(ans[cur]){
+      $('navHint').textContent='已选 · 点击下方「查看结果」';
+      rbtn.style.display='block';
+    }else{
+      $('navHint').textContent='选一项，完成后查看结果';
+      rbtn.style.display='none';
+    }
+  }else{
+    right.style.display='';
+    right.textContent='›'; right.setAttribute('aria-label','下一题');
+    right.disabled=!(ans[cur]);
+    rbtn.style.display='none';
+    $('navHint').textContent=ans[cur]?'已选 · 自动进入下一题':'选一项继续';
+  }
+}
+function choose(i){
+  if(ans[cur]&&ans[cur].i===i){ /* 重新点同一项也行 */ }
+  ans[cur]={i:i, v:QUESTIONS[cur].opts[i].v};
+  const opts=$('opts').children;
+  for(let k=0;k<opts.length;k++) opts[k].classList.toggle('sel', k===i);
+  const last=(cur===QUESTIONS.length-1);
+  const right=$('navRight'), rbtn=$('resultBtn');
+  if(last){
+    if(advTimer){clearTimeout(advTimer);advTimer=null;}
+    right.style.display='none';
+    $('navHint').textContent='已选 · 点击下方「查看结果」';
+    rbtn.style.display='block';
+  }else{
+    right.disabled=false;
+    $('navHint').textContent='已选 · 自动进入下一题';
+    if(advTimer) clearTimeout(advTimer);
+    advTimer=setTimeout(()=>{ if(!advTimer) return; advTimer=null; next(); }, 380);
+  }
+}
+function next(){ if(advTimer){clearTimeout(advTimer);advTimer=null;} if(cur<QUESTIONS.length-1){cur++;renderQ();} }
+function prevQ(){ if(advTimer){clearTimeout(advTimer);advTimer=null;} if(cur>0){cur--;renderQ();} }
+function finish(){
+  if(advTimer){clearTimeout(advTimer);advTimer=null;}
+  for(let k=0;k<QUESTIONS.length;k++){ if(ans[k]===undefined){ cur=k; renderQ(); return; } }
+  const res=computeType();
+  renderResult(res);
+}
+// 计算四轴得分并定字母 + 强度
+function computeType(){
+  const sum={E:0,S:0,T:0,J:0};
+  QUESTIONS.forEach((qq,i)=>{ if(ans[i]!==undefined){ if(ans[i].v===1){ sum[qq.axis]++; } } });
+  // 每轴：sum 是该轴 a 端的票数(0..7)。>=4 取 a 端，否则取 b 端。强度按偏离中点程度。
+  const type=[];
+  AXES.forEach(a=>{
+    const s=sum[a.key];                 // a 端票数
+    const isA = s>=4;
+    const letter = isA ? a.a : a.b;
+    // 强度：离中点 3.5 的差 / 3.5 * 100；50=完全中间
+    const strength = Math.round(Math.abs(s-3.5)/3.5*100);
+    type.push({letter, strength, isA, axis:a});
+  });
+  const code = type.map(t=>t.letter).join('');
+  return {code, type, sum};
+}
+function barsHTML(type){
+  let h='<div class="bars">';
+  type.forEach(t=>{
+    const aName=t.isA?t.axis.an:t.axis.bn;
+    const bName=t.isA?t.axis.bn:t.axis.an;
+    const pct=t.strength;
+    const domName=t.isA?t.axis.a+'·'+t.axis.an:t.axis.b+'·'+t.axis.bn;
+    h+='<div class="bar"><div class="lab"><span><span class="who">'+domName+'</span> 主导</span><span>'+pct+'%</span></div>'+
+       '<div class="track"><div class="fill" data-w="'+Math.max(8,pct)+'"></div></div>'+
+       '<div class="axis-note">你偏向 '+aName+' 一端（'+(t.isA?t.axis.a:t.axis.b)+'）；另一面是 '+bName+'</div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+function renderResult(res){
+  const t=TYPES[res.code];
+  let html='';
+  html+='<div class="center"><div class="seal">🌌</div>';
+  html+='<div class="qnum">你的 MBTI 人格宇宙</div>';
+  html+='<h1 style="font-size:30px;margin:4px 0;letter-spacing:2px;">'+t.name+'</h1>';
+  html+='<span class="tag">'+t.cn+' · '+t.name+'</span>';
+  html+='<div class="sign">「'+t.sign+'」</div>';
+  html+='<div class="sim">注：强度越高，该维度特征越明显；越接近 50% 说明你这一面越灵活</div></div>';
+  html+=barsHTML(res.type);
+  html+='<div class="sec"><h3>💡 你的隐藏天赋</h3><p>'+t.talent+'</p></div>';
+  html+='<div class="sec presult"><h3>⚠️ 你最常踩的三大雷区</h3><p>'+t.lei+'</p></div>';
+  html+='<div class="sec"><h3>🎯 适合你的职业 / 搞钱方向</h3><p>'+t.job+'</p></div>';
+  html+='<div class="sec"><h3>🤝 社交里怎么更舒服</h3><p>'+t.soc+'</p></div>';
+  html+='<div class="sec"><h3>💞 恋爱里你是什么样</h3><p>'+t.love+'</p></div>';
+  html+='<div class="sec wresult"><h3>✅ 本周可以做的一件"做自己"的小事</h3><p>'+t.week+'</p></div>';
+  html+='<div class="kw">'+[t.cn,t.name].concat(t.name.split('')).map(k=>'<span>'+k+'</span>').join('')+'</div>';
+  html+='<div class="share"><button class="btn" onclick="start()">重新测算</button></div>';
+  html+='<p class="foot">本测试为娱乐与自我认知参考，MBTI 不是标签，而是认识自己的一个角度 🔮</p>';
+  $('result').innerHTML=html;
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  requestAnimationFrame(()=>{ document.querySelectorAll('.bar .fill').forEach(f=>{ f.style.width=f.getAttribute('data-w')+'%'; }); });
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+// 装饰：星空 + 星云 + 小船
+(function(){
+  const d=$('deco');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div'); s.className='star';
+    s.textContent='✦'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.fontSize=(6+Math.random()*10)+'px'; s.style.animationDelay=(Math.random()*3.8)+'s';
+    d.appendChild(s);
+  }
+  const cols=['rgba(155,109,255,.5)','rgba(201,139,255,.4)','rgba(127,224,192,.35)'];
+  for(let i=0;i<4;i++){
+    const n=document.createElement('div'); n.className='neb';
+    n.style.background=cols[i%cols.length];
+    n.style.width=(180+Math.random()*160)+'px'; n.style.height=n.style.width;
+    n.style.left=(Math.random()*80)+'%'; n.style.top=(Math.random()*80)+'%';
+    d.appendChild(n);
+  }
+  const boat=document.createElement('div'); boat.textContent='⛵';
+  boat.style.cssText='position:absolute;right:8%;bottom:6%;font-size:34px;opacity:.5;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));';
+  d.appendChild(boat);
+})();
+$('startBtn').onclick=start;
+$('navLeft').onclick=prevQ;
+$('navRight').onclick=()=>{ if(ans[cur]){ if(cur===QUESTIONS.length-1) finish(); else next(); } };
+$('resultBtn').onclick=showResult;
+function showResult(){
+  const rbtn=$('resultBtn');
+  rbtn.disabled=true; rbtn.textContent='正在生成你的人格宇宙…';
+  setTimeout(()=>{ rbtn.disabled=false; rbtn.textContent='查看结果 →'; finish(); }, 750);
+}
+</script>
+</body>
+</html>
